@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voyager-backend"
+version = "0.1.0"
+description = "Hyper-Personalized Trip Planner with Real-Time Adaptation"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.109.0",
+    "uvicorn[standard]==0.27.0",
+    "pydantic==2.5.3",
+    "pydantic-settings==2.1.0",
+    "sqlalchemy[asyncio]==2.0.25",
+    "asyncpg==0.29.0",
+    "alembic==1.13.1",
+    "redis==5.0.1",
+    "python-jose[cryptography]==3.3.0",
+    "passlib[bcrypt]==1.7.4",
+    "python-multipart==0.0.6",
+    "httpx==0.26.0",
+    "websockets==12.0",
+    "langchain==0.1.0",
+    "langchain-openai==0.0.5",
+    "langchain-community==0.0.13",
+    "langgraph==0.0.20",
+    "pgvector==0.2.4",
+    "openai==1.8.0",
+    "anthropic==0.8.0",
+    "cohere==4.45",
+    "googlemaps==4.10.0",
+    "ortools==9.8.3296",
+    "numpy==1.26.3",
+    "pandas==2.1.4",
+    "scikit-learn==1.4.0",
+    "python-dotenv==1.0.0",
+    "structlog==24.1.0",
+    "prometheus-client==0.19.0",
+    "sentry-sdk==1.39.2",
+    "tenacity==8.2.3",
+    "mcp==1.0.0",
+    "aiofiles==23.2.1",
+    "email-validator==2.1.0",
+    "geopy==2.4.1",
+    "polyline==2.0.2",
+    "python-dateutil==2.8.2",
+    "pytz==2023.3",
+    "orjson==3.9.12",
+    "aiocache==0.12.2",
+    "celery==5.3.6",
+    "flower==2.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==7.4.4",
+    "pytest-asyncio==0.23.3",
+    "pytest-cov==4.1.0",
+    "httpx==0.26.0",
+    "black==23.12.1",
+    "isort==5.13.2",
+    "flake8==7.0.0",
+    "mypy==1.8.0",
+    "pre-commit==3.6.0",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voyager-backend
+  namespace: voyager
+  labels:
+    app: voyager-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: voyager-backend
+  template:
+    metadata:
+      labels:
+        app: voyager-backend
+    spec:
+      containers:
+      - name: backend
+        image: voyager/backend:latest
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: voyager-config
+        - secretRef:
+            name: voyager-secrets
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
