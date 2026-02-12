@@ -1,8 +1,9 @@
 from typing import List, Optional
 
-from langchain.schema import Document
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from sqlalchemy.ext.asyncio import AsyncSession
+from uuid import UUID
 
 from app.core.config import settings
 from app.core.logging import get_logger

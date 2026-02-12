@@ -1,6 +1,6 @@
 from typing import List, Optional
-
-from langchain.schema import BaseRetriever, Document
+from langchain_core.documents import Document
+from langchain_core.retrievers import BaseRetriever
 from langchain_community.retrievers import BM25Retriever
 
 

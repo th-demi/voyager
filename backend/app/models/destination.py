@@ -2,7 +2,8 @@ import uuid
 from typing import TYPE_CHECKING, List, Optional
 
 from sqlalchemy import JSON, Float, ForeignKey, Integer, String, Text
-from sqlalchemy.dialects.postgresql import UUID, VECTOR
+from sqlalchemy.dialects.postgresql import UUID
+from pgvector.sqlalchemy import Vector
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.config import settings
@@ -42,7 +43,7 @@ class Destination(UUIDMixin, TimestampMixin, Base):
 
     # Vector embedding for semantic search
     embedding: Mapped[Optional[list]] = mapped_column(
-        VECTOR(settings.VECTOR_DIMENSION),
+        Vector(settings.VECTOR_DIMENSION),
         nullable=True
     )
 
@@ -145,7 +146,7 @@ class DestinationGuide(UUIDMixin, TimestampMixin, Base):
 
     # Embedding
     embedding: Mapped[Optional[list]] = mapped_column(
-        VECTOR(settings.VECTOR_DIMENSION),
+        Vector(settings.VECTOR_DIMENSION),
         nullable=True
     )
 

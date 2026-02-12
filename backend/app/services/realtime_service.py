@@ -3,6 +3,7 @@ from typing import Optional
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
+from typing import List
 
 from app.core.logging import get_logger
 from app.mcp.client import mcp_client

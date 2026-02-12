@@ -3,6 +3,7 @@ from typing import Any, Dict, Optional
 
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
+from typing import Tuple
 
 from app.core.config import settings
 from app.core.logging import get_logger
